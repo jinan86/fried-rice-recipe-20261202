@@ -1,9 +1,11 @@
-"""Miso Brown-Butter Fried Rice — entry for make.fun.
+"""Miso Brown-Butter Fried Rice — a make.fun entry.
 
-Writes one complete fried rice recipe to /output/entry.txt.
-Deterministic: fixed text, no network, no clock, no randomness.
-Standard library only.
+The program writes one complete fried rice recipe to /output/entry.txt.
+Fully deterministic: fixed text, no network, no clock, no randomness,
+standard library only.
 """
+
+import os
 
 RECIPE = (
     "MISO BROWN-BUTTER FRIED RICE\n"
@@ -25,8 +27,6 @@ RECIPE = (
 
 
 def main() -> None:
-    import os
-
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(RECIPE)
